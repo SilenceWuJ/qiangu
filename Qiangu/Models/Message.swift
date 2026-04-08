@@ -1,0 +1,22 @@
+import Foundation
+import SwiftData
+
+@Model
+final class Message {
+    var id: UUID
+    var content: String
+    var isUser: Bool
+    var timestamp: Date
+    var agentId: String?
+    
+    @Relationship(inverse: \User.messages) var user: User?
+
+    init(content: String, isUser: Bool, agentId: String? = nil, user: User? = nil) {
+        self.id = UUID()
+        self.content = content
+        self.isUser = isUser
+        self.timestamp = Date()
+        self.agentId = agentId
+        self.user = user
+    }
+}
